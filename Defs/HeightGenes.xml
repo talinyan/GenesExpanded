@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <GeneCategoryDef>
+        <defName>Cosmetic_Height</defName>
+        <label>cosmetic - height</label>
+        <displayPriorityInXenotype>286</displayPriorityInXenotype>
+        <displayPriorityInGenepack>-125</displayPriorityInGenepack>
+    </GeneCategoryDef>
+
+    <GeneDef Name="GeneHeightBase" Abstract="True">
+        <biostatCpx>0</biostatCpx>
+        <displayCategory>Cosmetic_Height</displayCategory>
+        <iconColor>(0.75, 0.75, 0.75)</iconColor>
+        <randomChosen>true</randomChosen>
+        <exclusionTags>
+            <li>HeightType</li>
+        </exclusionTags>
+        <canGenerateInGeneSet>true</canGenerateInGeneSet>
+    </GeneDef>
+
+    <GeneDef ParentName="GeneHeightBase">
+        <defName>Height_Standard</defName>
+        <label>standard height</label>
+        <description>Average height. Just plain ol' average.</description>
+        <iconPath>Gene_HeightStandard</iconPath>
+        <displayOrderInCategory>0</displayOrderInCategory>
+    </GeneDef>
+
+    <GeneDef ParentName="GeneHeightBase">
+        <defName>Height_Short</defName>
+        <label>short height</label>
+        <description>Short king. Moves slower, however does not require eating as much.</description>
+        <iconPath>Gene_HeightShort</iconPath>
+        <displayOrderInCategory>10</displayOrderInCategory>
+        <biostatCpx>1</biostatCpx>
+        <biostatMet>1</biostatMet>
+        <statOffsets>
+            <MoveSpeed>-0.1</MoveSpeed>
+        </statOffsets>
+    </GeneDef>
+
+    <GeneDef ParentName="GeneHeightBase">
+        <defName>Height_Tall</defName>
+        <label>tall height</label>
+        <description>Tall individual. Moves faster, however requires eating more.</description>
+        <iconPath>Gene_HeightTall</iconPath>
+        <displayOrderInCategory>20</displayOrderInCategory>
+        <biostatCpx>1</biostatCpx>
+        <biostatMet>-1</biostatMet>
+        <statOffsets>
+            <MoveSpeed>0.1</MoveSpeed>
+        </statOffsets>
+    </GeneDef>
+</Defs>
